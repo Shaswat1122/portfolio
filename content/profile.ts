@@ -20,8 +20,7 @@ const httpUrl = (value: string | undefined) => (/^https?:\/\//i.test(value?.trim
 const location = or(env.location, 'Palampur, Himachal Pradesh, India')
 
 export const profile = {
-  name: 'Shaswat Sharma',
-  givenName: 'Shaswat',
+  name: 'Shaswat',
   role: 'Azure & .NET Engineer',
   location,
   city: location.split(',')[0]!.trim(),
