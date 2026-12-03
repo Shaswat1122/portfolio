@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring } from 'motion/react'
-import { profile, sections } from '@/content/profile'
+import { outLinks, profile, sections } from '@/content/profile'
 import { pauseScroll } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { ThemeToggle } from './theme'
@@ -142,6 +142,15 @@ export function Header() {
             <a href={`mailto:${profile.email}`} className="text-foreground">
               {profile.email}
             </a>
+            {outLinks.length > 0 && (
+              <span className="flex flex-wrap gap-x-5">
+                {outLinks.map((l) => (
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="text-foreground">
+                    {l.label} ↗
+                  </a>
+                ))}
+              </span>
+            )}
             <span>{profile.location}</span>
           </div>
         </div>

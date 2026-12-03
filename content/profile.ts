@@ -1,15 +1,37 @@
 // Single source of truth for the site. Every claim here comes from Shaswat's résumé;
 // don't add metrics, dates or chart values that aren't in it.
 
+// Values that change per deploy come from env (.env.local locally, Vercel env in production).
+// next.config.ts inlines them at build time so client components see them too. Literals are
+// defaults; an empty link hides that link everywhere. See .env.example.
+const env = {
+  url: process.env.SITE_URL,
+  email: process.env.SITE_EMAIL,
+  location: process.env.SITE_LOCATION,
+  linkedin: process.env.SITE_LINKEDIN_URL,
+  github: process.env.SITE_GITHUB_URL,
+  resume: process.env.SITE_RESUME_URL,
+}
+
+const or = (value: string | undefined, fallback: string) => (value && value.trim() ? value.trim() : fallback)
+/** Only absolute http(s) URLs count; anything else is treated as unset. */
+const httpUrl = (value: string | undefined) => (/^https?:\/\//i.test(value?.trim() ?? '') ? value!.trim() : '')
+
+const location = or(env.location, 'Palampur, Himachal Pradesh, India')
+
 export const profile = {
   name: 'Shaswat',
   role: 'Azure & .NET Engineer',
-  location: 'Palampur, Himachal Pradesh, India',
-  city: 'Palampur',
-  email: 'shaswatasit@gmail.com',
-  // TODO: replace with the real profile URL (not on the résumé).
-  linkedin: 'https://www.linkedin.com/in/shaswat',
-  url: (process.env.SITE_URL ?? 'https://shaswat.dev').replace(/\/$/, ''),
+  location,
+  city: location.split(',')[0]!.trim(),
+  email: or(env.email, 'shaswatasit@gmail.com'),
+  url: or(env.url, 'https://shaswat.dev').replace(/\/$/, ''),
+  links: {
+    linkedin: httpUrl(env.linkedin),
+    github: httpUrl(env.github),
+    /** Résumé PDF (e.g. a Google Drive share link). Empty = no résumé button. */
+    resume: httpUrl(env.resume),
+  },
   description:
     'Azure and .NET engineer building event-driven backends and large-scale data pipelines with C#, .NET 8, Azure Functions, Data Factory and Azure SQL.',
   summary:
@@ -17,6 +39,15 @@ export const profile = {
   worksFor: 'Grazitti Interactive',
   lastUpdated: '2026-12-03',
 } as const
+
+/** Profiles that are set, in display order. */
+export const socials = [
+  { label: 'LinkedIn', href: profile.links.linkedin },
+  { label: 'GitHub', href: profile.links.github },
+].filter((s) => s.href)
+
+/** Everything to link out to: the profiles that are set, then the résumé if there is one. */
+export const outLinks = [...socials, ...(profile.links.resume ? [{ label: 'Résumé', href: profile.links.resume }] : [])]
 
 export interface ExperienceGroup {
   theme: string

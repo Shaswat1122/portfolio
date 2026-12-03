@@ -1,4 +1,4 @@
-import { certifications, education, experience, profile } from '@/content/profile'
+import { certifications, education, experience, profile, socials } from '@/content/profile'
 
 export function personJsonLd() {
   return {
@@ -9,7 +9,8 @@ export function personJsonLd() {
       name: profile.name,
       jobTitle: profile.role,
       url: profile.url,
-      sameAs: [profile.linkedin],
+      ...(socials.length ? { sameAs: socials.map((s) => s.href) } : {}),
+      email: `mailto:${profile.email}`,
       address: { '@type': 'PostalAddress', addressLocality: profile.city, addressCountry: 'IN' },
       worksFor: { '@type': 'Organization', name: experience.company },
       alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },

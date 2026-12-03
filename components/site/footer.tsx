@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { profile, sections } from '@/content/profile'
+import { outLinks, profile, sections } from '@/content/profile'
 import { CopyEmail } from '@/components/ui/copy-email'
 import { SplitText } from '@/components/ui/split-text'
 import { BackToTop } from './back-to-top'
@@ -20,10 +20,12 @@ export function Footer() {
           </div>
           <div className="grid gap-4 text-[0.95rem] lg:col-span-4 lg:justify-items-end">
             <CopyEmail email={profile.email} className="link-sweep font-medium" />
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-1.5 font-medium">
-              LinkedIn <ArrowUpRight className="size-4" aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
+            {outLinks.map((l) => (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-1.5 font-medium">
+                {l.label} <ArrowUpRight className="size-4" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            ))}
             <p className="text-background/55 dark:text-subtle">{profile.location}</p>
           </div>
         </div>

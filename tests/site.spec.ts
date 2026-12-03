@@ -21,6 +21,16 @@ test.describe('server HTML', () => {
     expect((await request.get('/icon.svg')).status()).toBe(200)
   })
 
+  test('links follow env: shown when set, hidden when empty', async ({ request }) => {
+    const html = await (await request.get('/')).text()
+    for (const key of ['SITE_RESUME_URL', 'SITE_LINKEDIN_URL', 'SITE_GITHUB_URL'] as const) {
+      const value = process.env[key]?.trim()
+      if (value) expect(html, key).toContain(`href="${value}"`)
+    }
+    if (!process.env.SITE_RESUME_URL?.trim()) expect(html).not.toContain('Résumé')
+    if (!process.env.SITE_LINKEDIN_URL?.trim()) expect(html).not.toContain('linkedin.com')
+  })
+
   test('unknown route is a 404', async ({ request }) => {
     expect((await request.get('/nope')).status()).toBe(404)
   })

@@ -7,7 +7,20 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ]
 
+/** Trimmed env value, or '' when unset. */
+const pick = (key: string) => process.env[key]?.trim() ?? ''
+
 const nextConfig: NextConfig = {
+  // Inlined at build time so content/profile.ts reads the same values on the server and in
+  // client components. Empty = use the default in content/profile.ts (or hide the link).
+  env: {
+    SITE_URL: pick('SITE_URL'),
+    SITE_EMAIL: pick('SITE_EMAIL'),
+    SITE_LOCATION: pick('SITE_LOCATION'),
+    SITE_LINKEDIN_URL: pick('SITE_LINKEDIN_URL'),
+    SITE_GITHUB_URL: pick('SITE_GITHUB_URL'),
+    SITE_RESUME_URL: pick('SITE_RESUME_URL'),
+  },
   cacheComponents: true,
   poweredByHeader: false,
   reactStrictMode: true,

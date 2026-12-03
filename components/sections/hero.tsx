@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { certifications, experience, profile } from '@/content/profile'
 import { HeroCanvas } from '@/components/fx/hero-client'
 import { SplitText } from '@/components/ui/split-text'
@@ -41,6 +41,18 @@ export function Hero() {
                   Selected work
                   <ArrowRight className="size-4 transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:translate-x-1" aria-hidden="true" />
                 </a>
+                {profile.links.resume && (
+                  <a
+                    href={profile.links.resume}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex h-12 items-center gap-2 rounded-[3px] border border-line-strong px-5 text-sm font-medium transition-colors hover:border-foreground"
+                  >
+                    Résumé
+                    <ArrowUpRight className="size-4 transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                    <span className="sr-only">(PDF, opens in a new tab)</span>
+                  </a>
+                )}
                 <CopyEmail email={profile.email} className="link-sweep text-sm font-medium" />
               </div>
             </div>

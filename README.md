@@ -8,9 +8,25 @@ Tailwind CSS 4, Motion and Lenis.
 Everything on the page comes from [`content/profile.ts`](content/profile.ts), which follows the résumé.
 Don't add metrics or dates that aren't on it.
 
-Before publishing:
-- set the real LinkedIn URL in `content/profile.ts`
-- set `SITE_URL` (env) or the default domain in `content/profile.ts`
+## Environment
+
+Links and contact details come from env, so they can change without touching code:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | What it does |
+| --- | --- |
+| `SITE_URL` | Public URL for canonical links, Open Graph, sitemap, robots |
+| `SITE_EMAIL` | Email shown and copied on the page |
+| `SITE_LOCATION` | Location line, e.g. `Palampur, Himachal Pradesh, India` |
+| `SITE_LINKEDIN_URL` | LinkedIn profile; empty hides it |
+| `SITE_GITHUB_URL` | GitHub profile; empty hides it |
+| `SITE_RESUME_URL` | Résumé PDF link (e.g. Google Drive share); set = a Résumé button in hero, footer and menu |
+
+Values are read at build time: restart `npm run dev` or redeploy after changing them. On Vercel, set the
+same keys under Settings → Environment Variables.
 
 ## Commands
 
