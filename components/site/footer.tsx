@@ -15,7 +15,7 @@ export function Footer() {
               as="p"
               play="view"
               runs={[profile.name]}
-              className="mt-6 font-serif text-[clamp(4rem,1.5rem+11vw,11rem)] leading-[0.9] tracking-[-0.045em]"
+              className="mt-6 font-serif text-[clamp(3.2rem,1rem+8.4vw,8.75rem)] leading-[0.92] tracking-[-0.04em]"
             />
           </div>
           <div className="grid gap-4 text-[0.95rem] lg:col-span-4 lg:justify-items-end">

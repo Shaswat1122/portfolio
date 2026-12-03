@@ -17,9 +17,13 @@ export default function OpengraphImage() {
           {profile.role}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 132, lineHeight: 1, letterSpacing: -5 }}>{profile.name}</div>
-          <div style={{ display: 'flex', marginTop: 24, fontSize: 38, lineHeight: 1.2, color: C.muted }}>
-            Data platforms and backend services on&nbsp;<span style={{ color: C.accent, fontStyle: 'italic' }}>Microsoft Azure.</span>
+          <div style={{ fontSize: 108, lineHeight: 1, letterSpacing: -4 }}>{profile.name}</div>
+          {/* Satori lays out inline runs as flex items, so the tagline is set as two explicit lines. */}
+          <div style={{ display: 'flex', flexDirection: 'column', marginTop: 28, fontSize: 36, lineHeight: 1.25, color: C.muted }}>
+            <span>Data platforms and backend services,</span>
+            <span style={{ display: 'flex', gap: 10 }}>
+              built on<span style={{ color: C.accent }}>Microsoft Azure.</span>
+            </span>
           </div>
         </div>
         <div style={{ display: 'flex', gap: 28, fontSize: 24, fontFamily: 'sans-serif', color: C.fg }}>

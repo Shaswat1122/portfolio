@@ -20,12 +20,14 @@ const httpUrl = (value: string | undefined) => (/^https?:\/\//i.test(value?.trim
 const location = or(env.location, 'Palampur, Himachal Pradesh, India')
 
 export const profile = {
-  name: 'Shaswat',
+  name: 'Shaswat Sharma',
+  givenName: 'Shaswat',
   role: 'Azure & .NET Engineer',
   location,
   city: location.split(',')[0]!.trim(),
   email: or(env.email, 'shaswatasit@gmail.com'),
-  url: or(env.url, 'https://shaswat.dev').replace(/\/$/, ''),
+  // Never default to a real domain: share previews follow og:url/canonical to whatever is here.
+  url: or(env.url, 'http://localhost:3000').replace(/\/$/, ''),
   links: {
     linkedin: httpUrl(env.linkedin),
     github: httpUrl(env.github),

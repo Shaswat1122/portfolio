@@ -14,7 +14,8 @@ const nextConfig: NextConfig = {
   // Inlined at build time so content/profile.ts reads the same values on the server and in
   // client components. Empty = use the default in content/profile.ts (or hide the link).
   env: {
-    SITE_URL: pick('SITE_URL'),
+    // Explicit SITE_URL wins; on Vercel, fall back to the project's production domain.
+    SITE_URL: pick('SITE_URL') || (pick('VERCEL_PROJECT_PRODUCTION_URL') && `https://${pick('VERCEL_PROJECT_PRODUCTION_URL')}`),
     SITE_EMAIL: pick('SITE_EMAIL'),
     SITE_LOCATION: pick('SITE_LOCATION'),
     SITE_LINKEDIN_URL: pick('SITE_LINKEDIN_URL'),
