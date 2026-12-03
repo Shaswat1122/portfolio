@@ -1,0 +1,436 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant hover-device (@media (hover: hover) and (pointer: fine));
+@custom-variant sheet-open (&:where(html:has(#site-menu:popover-open) *));
+
+/* ==========================================================================
+   Tokens. OKLCH channels ("L C H") so the same value works in Tailwind
+   (`bg-accent/10`) and in canvas code (`oklch(${v} / a)`).
+   "Paper" is the light theme and the default; "Ink" is the dark one.
+   The accent is the .NET brand violet, lightened for Ink.
+   ========================================================================== */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: 0.972 0.006 85;
+  --fg: 0.19 0.014 285;
+  --surface: 0.988 0.004 85;
+  --muted: 0.946 0.008 85;
+  --muted-fg: 0.43 0.012 285;
+  --subtle: 0.49 0.012 285;
+  --line: 0.888 0.01 85;
+  --line-strong: 0.8 0.012 85;
+  --accent: 0.47 0.22 285;
+  --accent-fg: 0.99 0 0;
+  --bronze: 0.56 0.1 55;
+  --silver: 0.62 0.016 260;
+  --gold: 0.66 0.13 85;
+  --reject: 0.56 0.15 30;
+  --shadow: 0.3 0.03 285;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: 0.168 0.018 285;
+  --fg: 0.95 0.008 85;
+  --surface: 0.198 0.02 285;
+  --muted: 0.226 0.02 285;
+  --muted-fg: 0.76 0.012 285;
+  --subtle: 0.62 0.014 285;
+  --line: 0.29 0.02 285;
+  --line-strong: 0.38 0.022 285;
+  --accent: 0.74 0.14 285;
+  --accent-fg: 0.17 0.02 285;
+  --bronze: 0.72 0.1 55;
+  --silver: 0.78 0.015 260;
+  --gold: 0.82 0.13 85;
+  --reject: 0.7 0.14 30;
+  --shadow: 0 0 0;
+}
+
+@theme inline {
+  --color-background: oklch(var(--bg));
+  --color-foreground: oklch(var(--fg));
+  --color-surface: oklch(var(--surface));
+  --color-muted: oklch(var(--muted));
+  --color-muted-foreground: oklch(var(--muted-fg));
+  --color-subtle: oklch(var(--subtle));
+  --color-line: oklch(var(--line));
+  --color-line-strong: oklch(var(--line-strong));
+  --color-accent: oklch(var(--accent));
+  --color-accent-foreground: oklch(var(--accent-fg));
+  --color-bronze: oklch(var(--bronze));
+  --color-silver: oklch(var(--silver));
+  --color-gold: oklch(var(--gold));
+  --color-reject: oklch(var(--reject));
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+
+  --text-hero: clamp(2.9rem, 1.1rem + 5.6vw, 6.6rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.032em;
+  --text-heading: clamp(2.1rem, 1.35rem + 2.7vw, 3.75rem);
+  --text-heading--line-height: 1.06;
+  --text-heading--letter-spacing: -0.022em;
+  --text-lede: clamp(1.06rem, 0.98rem + 0.32vw, 1.22rem);
+  --text-lede--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.12em;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+    background: var(--color-background);
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: oklch(var(--accent) / 0.2);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: max(1.25rem, env(safe-area-inset-left), min(4.5vw, 3.5rem));
+  }
+
+  /* Small uppercase section label */
+  .label {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-subtle);
+  }
+
+  /* Text link whose underline retracts on hover */
+  .link-sweep {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 2px;
+    transition:
+      background-size 0.5s var(--ease-out-quint),
+      color 0.2s;
+  }
+  .link-sweep:hover {
+    color: var(--color-accent);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+
+  /* Figures: drawn on a plain card, captioned like a paper */
+  .figure-card {
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: 0 1px 0 0 oklch(var(--shadow) / 0.03), 0 30px 60px -45px oklch(var(--shadow) / 0.35);
+  }
+}
+
+/* ==========================================================================
+   Motion. All CSS, all progressive: content is in the HTML and fully visible
+   where animation isn't supported or motion is reduced.
+   ========================================================================== */
+
+/* Word-mask headings: each word rises out of its own clip. */
+.split .w {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: top;
+}
+.split .w > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero plays on load. CSS only, so the LCP heading never waits for JS. */
+  .split-load .w > span {
+    animation: word-up 1.15s var(--ease-out-quint) both;
+    animation-delay: calc(var(--w, 0) * 55ms + 120ms);
+  }
+  .enter {
+    animation: enter 1s var(--ease-out-quint) both;
+    animation-delay: calc(var(--d, 0) * 1ms + 450ms);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .split-view .w > span {
+      animation: word-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(5% + var(--w, 0) * 1.5%) entry calc(55% + var(--w, 0) * 1.5%);
+    }
+    /* Blocks wipe up from a bottom clip. */
+    .wipe {
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    /* Bars grow from the left as they come into view. */
+    .grow {
+      transform-origin: left center;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+  }
+}
+
+@keyframes word-up {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wipe {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 22% 0);
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Figures: strokes draw and marks pop in on the figure's own view timeline. pathLength="1"
+   on each stroke makes the dash maths length-independent. Fully drawn where unsupported. */
+.fig-packet {
+  opacity: 0.9;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fig-timeline {
+      view-timeline: --fig block;
+    }
+    .fig-draw {
+      stroke-dasharray: 1;
+      animation: fig-draw linear both;
+      animation-timeline: --fig;
+      animation-range: entry 30% cover 50%;
+    }
+    .fig-pop {
+      animation: fig-pop linear both;
+      animation-timeline: --fig;
+      animation-range: entry calc(35% + var(--k, 0) * 2.5%) cover calc(40% + var(--k, 0) * 2%);
+    }
+    .fig-packet {
+      animation: fig-pop linear both;
+      animation-timeline: --fig;
+      animation-range: cover 45% cover 50%;
+    }
+  }
+}
+@keyframes fig-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fig-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fig-packet {
+    display: none;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Mobile menu: a native popover in the top layer, so it opens before hydration and no
+   ancestor filter can clip it. It slides in from the right; links stagger in. */
+.site-menu {
+  position: fixed;
+  inset: calc(4rem + env(safe-area-inset-top)) 0 0 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-foreground);
+  background: var(--color-background);
+  overscroll-behavior: contain;
+  translate: 100% 0;
+  transition:
+    translate 0.6s var(--ease-in-out-circ),
+    display 0.6s allow-discrete,
+    overlay 0.6s allow-discrete;
+}
+.site-menu:popover-open {
+  translate: 0 0;
+}
+@starting-style {
+  .site-menu:popover-open {
+    translate: 100% 0;
+  }
+}
+.site-menu::backdrop {
+  background: transparent;
+}
+.site-menu li {
+  opacity: 0;
+  translate: 24px 0;
+  transition:
+    opacity 0.6s var(--ease-out-quint),
+    translate 0.6s var(--ease-out-quint);
+  transition-delay: calc(0.25s + var(--i, 0) * 0.06s);
+}
+.site-menu:popover-open li {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .site-menu:popover-open li {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+html:has(#site-menu:popover-open) {
+  overflow: hidden;
+}
+
+/* Theme switch: the new theme comes down like a blind from the top edge. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: blind 0.7s var(--ease-in-out-circ) both;
+}
+@keyframes blind {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
